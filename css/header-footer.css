@@ -214,15 +214,16 @@ footer.row {
     padding-left: 4px;
 }
 
-.social-icons {
+.footer-section ul.social-icons {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
 }
 
 .footer-section:nth-child(3) .social-icons {
-    flex-direction: row;
     justify-content: flex-end;
-    align-items: center;
 }
 
 .social-icons a {
