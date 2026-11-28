@@ -1,26 +1,38 @@
-const mysql = require('mysql2');
 const bcrypt = require('bcryptjs');
 
-const userSchema = new mongoose.Schema({
-  username: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
-});
-
-// Middleware para hash de la contraseña antes de guardar
-userSchema.pre('save', async function(next) {
-  if (!this.isModified('password')) {
-    return next();
-  }
+/**
+ * Crea un usuario nuevo en MySQL con contraseña hasheada.
+ */
+async function createUser(pool, username, password) {
   const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
-});
+  const hashedPassword = await bcrypt.hash(password, salt);
+  const [result] = await pool.query(
+    'INSERT INTO users (username, password) VALUES (?, ?)',
+    [username, hashedPassword]
+  );
+  return { id: result.insertId, username };
+}
 
-// Método para comparar contraseñas
-userSchema.methods.matchPassword = async function(enteredPassword) {
-  return await bcrypt.compare(enteredPassword, this.password);
+/**
+ * Busca un usuario por su nombre de usuario.
+ */
+async function findUserByUsername(pool, username) {
+  const [rows] = await pool.query(
+    'SELECT id, username, password FROM users WHERE username = ?',
+    [username]
+  );
+  return rows[0] || null;
+}
+
+/**
+ * Compara una contraseña en texto plano contra el hash almacenado.
+ */
+async function verifyPassword(plainPassword, hashedPassword) {
+  return bcrypt.compare(plainPassword, hashedPassword);
+}
+
+module.exports = {
+  createUser,
+  findUserByUsername,
+  verifyPassword
 };
-
-const User = mysql.model('User', userSchema);
-
-module.exports = User;
