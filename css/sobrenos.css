@@ -134,7 +134,7 @@ header {
     transition: transform 0.5s ease;
 }
 
-img {
+.slide > img {
     width: 100%;
     max-width: 400px;
     display: block;
@@ -228,7 +228,7 @@ img {
       padding: 16px;
     }
 
-    img {
+    .slide > img {
       max-width: 280px;
     }
 }
