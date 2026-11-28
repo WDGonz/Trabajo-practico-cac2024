@@ -90,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const formData = new FormData(pedidoForm);
     const data = Object.fromEntries(formData.entries());
+    let result;
 
     try {
       const response = await fetch(`${apiBase}/enviar`, {
@@ -101,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(data)
       });
 
-      const result = await response.json().catch(() => ({}));
+      result = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
         if (auth) auth.clearSession();
@@ -116,15 +117,24 @@ document.addEventListener('DOMContentLoaded', () => {
         alert(result.error || 'Error al enviar el pedido.');
         return;
       }
-
-      alert(
-        `${result.message}\nPedido #${result.orderId}\nTotal: ${formatARS(result.total)}`
-      );
-      pedidoForm.reset();
-      modalCompra.style.display = 'none';
     } catch (error) {
       console.error('Error:', error);
       alert('No se pudo conectar con el servidor para registrar la compra.');
+      return;
     }
+
+    const confirmationModalElement = document.getElementById('confirmationModal');
+    const confirmationModalTitle = document.getElementById('confirmationModalLabel');
+    const confirmationModalMessage = document.getElementById('confirmationModalMessage');
+
+    if (!confirmationModalElement || !confirmationModalTitle || !confirmationModalMessage || !window.bootstrap || !window.bootstrap.Modal) {
+      throw new Error('No se pudo mostrar la confirmación del pedido.');
+    }
+
+    confirmationModalTitle.textContent = 'Pedido enviado';
+    confirmationModalMessage.textContent = `${result.message} Pedido #${result.orderId}. Total: ${formatARS(result.total)}.`;
+    pedidoForm.reset();
+    modalCompra.style.display = 'none';
+    window.bootstrap.Modal.getOrCreateInstance(confirmationModalElement).show();
   });
 });

@@ -52,12 +52,17 @@ class Formulario {
         if (missingFields.length > 0) {
             alert(`Debes completar los siguientes campos: ${missingFields.join(', ')}`);
         } else {
-            // Si no hay campos faltantes, muestra los datos enviados en una alerta
-            let alertMessage = 'Datos enviados:\n';
-            for (let [name, value] of formData.entries()) {
-                alertMessage += `${name}: ${value}\n`;
+            const modalElement = document.getElementById('confirmationModal');
+            const modalTitle = document.getElementById('confirmationModalLabel');
+            const modalMessage = document.getElementById('confirmationModalMessage');
+
+            if (!modalElement || !modalTitle || !modalMessage || !window.bootstrap || !window.bootstrap.Modal) {
+                throw new Error('No se pudo mostrar la confirmación de la consulta.');
             }
-            alert(alertMessage);
+
+            modalTitle.textContent = 'Consulta enviada';
+            modalMessage.textContent = 'Tu consulta fue enviada correctamente. Nos pondremos en contacto a la brevedad.';
+            window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
         }
     }
 }
