@@ -25,3 +25,7 @@ function updateCarousel() {
 }
 
 window.addEventListener('load', updateCarousel);
+
+window.setInterval(() => {
+  moveToSlide(currentSlide + 1);
+}, 10000);
