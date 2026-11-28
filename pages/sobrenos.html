@@ -18,18 +18,25 @@
 </head>
 <body>
     <header>
-        <nav class="navbar">
-            <div class="navbar-logo">
-              <img src="../multimedia/Portatilpro3.jpeg" alt="Logo" height="75">
-              <h1 id="ppro">PortatilPro</h1>              
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid">
+                <div class="navbar-logo">
+                    <img src="../multimedia/Portatilpro3.jpeg" alt="Logo" height="50">
+                    <h1>PortatilPro</h1>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../pages/Productos.html">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../pages/contacto.html">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#loginForm" id="loginFormLink">Ingresar</a></li>
+                    </ul>
+                </div>
             </div>
-            <ul>
-              <li><a href="../index.html">Home</a></li>
-              <li><a href="../pages/Productos.html">Productos</a></li>
-              <li><a href="../pages/contacto.html">Contacto</a></li>
-              <li><a href="#loginForm" id="loginFormLink">Ingresar</a></li>
-            </ul>
-          </nav>              
+        </nav>
     </header>
             <!-- Formulario de Ingreso -->
             <div id="loginForm" class="login-form" style="display: none;">
