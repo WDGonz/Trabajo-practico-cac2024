@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('Para finalizar una compra primero debés ingresar o crear una cuenta.');
       modalCompra.style.display = 'none';
       const loginModal = document.getElementById('loginForm');
-      if (loginModal) loginModal.style.display = 'block';
+      if (loginModal) loginModal.style.display = 'flex';
       return;
     }
 
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         alert(result.error || 'Tu sesión expiró. Por favor ingresá nuevamente.');
         modalCompra.style.display = 'none';
         const loginModal = document.getElementById('loginForm');
-        if (loginModal) loginModal.style.display = 'block';
+        if (loginModal) loginModal.style.display = 'flex';
         return;
       }
 

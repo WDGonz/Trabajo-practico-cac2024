@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     isRegisterMode = false;
     syncModeUI();
-    loginFormModal.style.display = 'block';
+    loginFormModal.style.display = 'flex';
   });
 
   closeLoginFormButton.addEventListener('click', () => {
