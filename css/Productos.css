@@ -9,6 +9,7 @@ body {
 
 body > .container-fluid {
     --bs-gutter-x: 0;
+    display: flow-root;
     min-height: 100vh;
     padding: 0 24px 32px;
     background:
