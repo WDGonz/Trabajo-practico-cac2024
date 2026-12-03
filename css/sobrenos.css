@@ -1,7 +1,17 @@
 body {
-    background-image: url(../multimedia/how-to-become-a-web-developer-it-1024x512.jpeg);
-    background-size: cover; /* Asegura que la imagen cubra toda la página */
-    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    /* Fondo alineado con el resto del sitio: degradado lima con brillos suaves
+       y una retícula sutil de estilo tecnológico */
+    background-color: #ecfccb;
+    background-image:
+        linear-gradient(rgba(54, 83, 20, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 83, 20, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 12% 18%, rgba(190, 242, 100, 0.45), transparent 26rem),
+        radial-gradient(circle at 88% 65%, rgba(124, 58, 237, 0.10), transparent 24rem),
+        radial-gradient(circle at 70% 10%, rgba(34, 211, 238, 0.12), transparent 22rem),
+        linear-gradient(145deg, #ecfccb 0%, #f7fee7 55%, #d9f99d 100%);
+    background-size: 32px 32px, 32px 32px, auto, auto, auto, auto;
+    background-attachment: fixed;
+    min-height: 100vh;
     font-family: "Rationale", sans-serif;
     font-weight: 400;
     font-style: normal;
