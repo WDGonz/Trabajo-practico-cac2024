@@ -17,20 +17,26 @@
 <link rel="stylesheet" href="css/header-footer.css">
 </head>
 <body>
-      <header>
-        <div class="navbar">
-            <div class="navbar-logo">
-                <a href="index.html" target="_parent"></a>
-                <img src="./multimedia/Portatilpro3.jpeg" alt="Logo" height="75">
-                <h1>PortatilPro</h1>              
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid">
+                <a class="navbar-logo" href="index.html" aria-label="PortatilPro, ir al inicio">
+                    <img src="./multimedia/Portatilpro3.jpeg" alt="" height="50">
+                    <span class="navbar-logo-text">PortatilPro</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="./pages/Productos.html">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./pages/contacto.html">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./pages/sobrenos.html">Sobre Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#loginForm" id="loginFormLink">Ingresar</a></li>
+                    </ul>
+                </div>
             </div>
-            <ul>
-                <li><a href="./pages/Productos.html">Productos</a></li>
-                <li><a href="./pages/contacto.html">Contacto</a></li>
-                <li><a href="./pages/sobrenos.html">Sobre Nosotros</a></li>
-                <li><a href="#loginForm" id="loginFormLink">Ingresar</a></li>
-            </ul>             
-        </div>
+        </nav>
     </header>
         <!-- Formulario de Ingreso -->
         <div id="loginForm" class="login-form" style="display: none;">
@@ -103,11 +109,10 @@
                 <li><a href="https://www.linkedin.com/"><img src="./multimedia/icons8-linkedin-64.png" alt="Likedin"></a></li>                 
             </ul>
         </div>
-      </div>
-</footer>
-<div class="postfooter">
-</p> TRABAJO FINAL INTEGRADOR · BUENOS AIRES APRENDE · <span>&copy 2024</span> · GONZALEZ - MARTINEZ - PUIG - SARAVIA </p>           
-</div>
+    </footer>
+    <div class="postfooter">
+        <p>TRABAJO FINAL INTEGRADOR · BUENOS AIRES APRENDE · <span>&copy; 2024</span> · GONZALEZ - MARTINEZ - PUIG - SARAVIA</p>
+    </div>
 <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="./js/login.js"></script>
 </body>
