@@ -149,8 +149,23 @@ body:has(.about) nav a[href="#nosotros"]{color:var(--purple)}
 #theme{padding:0;flex:0 0 40px;min-height:40px;background:#252c40;border:1px solid #48516b;border-radius:50%;color:#e2d8ff}
 #theme:hover,#theme[aria-pressed=true]{background:#403068;color:#fff}
 #theme:focus-visible,.social-icons a:focus-visible{outline:3px solid #79efff;outline-offset:3px}
-#theme .sun,#theme[aria-pressed=true] .moon{display:none}
-#theme[aria-pressed=true] .sun{display:block;color:#ffda87}
+#theme{display:grid;place-items:center}
+#theme svg{grid-area:1/1}
+#theme .sun{color:#ffda87;opacity:0;transform:rotate(-90deg) scale(.4)}
+#theme[aria-pressed=true] .moon{opacity:0;transform:rotate(90deg) scale(.4)}
+#theme[aria-pressed=true] .sun{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  #theme svg{transition:opacity .2s,transform .38s cubic-bezier(.22,.8,.25,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:reveal-theme .54s cubic-bezier(.4,0,.2,1) both}
+  :root[data-fade=true], [data-fade=true] :where(nav,a,article,.panel,.benefits,.profile,.item,p,small,.bio,h3,input,textarea,select,em,.light){
+    transition:background-color .32s,color .32s,border-color .32s;
+  }
+}
+@keyframes reveal-theme{
+  from{clip-path:circle(0 at var(--theme-origin))}
+  to{clip-path:circle(var(--theme-radius) at var(--theme-origin))}
+}
 .social-icons{list-style:none;display:flex;gap:10px;padding:0;margin:0}
 .social-icons a{background:#f6f7fc;border-radius:50%;padding:5px}
 .social-icons img{width:26px;height:26px}
