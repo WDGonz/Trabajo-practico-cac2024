@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 319 64" width="319" height="64" role="img" aria-label="PortátilPro">
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#d0b6ff"/>
+      <stop offset=".52" stop-color="#a374ff"/>
+      <stop offset="1" stop-color="#7141f5"/>
+    </linearGradient>
+    <linearGradient id="ice">
+      <stop stop-color="#55e9fa"/>
+      <stop offset="1" stop-color="#a3c4ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#violet)" d="M7 46 14 12Q15 6 21 6H44C56 6 62 14 59 26 57 36 49 42 38 42H25L32 31H39C44 31 47 29 48 24S46 17 41 17H25L19 46Z"/>
+  <path fill="url(#ice)" d="M2 50H23L25 53H36L39 50H60L56 55Q53 59 47 59H11Q4 59 2 50Z"/>
+  <g transform="translate(73 13)" fill="#fafaff" fill-rule="evenodd">
+    <path id="P" d="M0 37V2H14C31 2 31 26 14 26H8V37ZM8 9V19H14C20 19 20 9 14 9Z"/>
+    <path id="o" d="M41 10a13.8 13.8 0 1 0 0 27.6A13.8 13.8 0 1 0 41 10M41 16.7a6.2 7.1 0 1 0 0 14.2 6.2 7.1 0 1 0 0-14.2"/>
+    <path id="r" d="M58 37V11H65V15Q68 9.5 74 10V18Q65.7 17 65.7 25V37Z"/>
+    <path id="t" d="M76 11H80V4H87.5V11H94V17H87.5V27Q87.5 32 94 30V36.7Q80 40 80 28V17H76Z"/>
+    <path d="M97 18Q98 10 109 10Q121 10 121 21V37H114V34Q111.5 38 105 37.6C93 37.6 93 22 105 21L113.5 20.3Q113.5 16 109 16Q105 16 104 19ZM113.5 25 107 26C101 27 104 34 110 31.5Q113.5 30 113.5 25M105 7 110 0H119L111 7Z"/>
+    <use href="#t" x="47"/>
+    <path d="M145 11H152.5V37H145ZM148.75 -.5a4.25 4.25 0 1 0 0 8.5 4.25 4.25 0 1 0 0-8.5M157 1H164.5V37H157Z"/>
+    <g fill="#bd9aff">
+      <use href="#P" x="170"/>
+      <use href="#r" x="141"/>
+      <use href="#o" x="189"/>
+    </g>
+  </g>
+</svg>
