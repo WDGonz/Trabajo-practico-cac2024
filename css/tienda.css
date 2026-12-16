@@ -143,3 +143,43 @@ body:has(.about) nav a[href="#nosotros"]{color:var(--purple)}
   .profile summary:after{line-height:26px}
   .profile summary span,.profile summary small{font-size:12px}
 }
+
+/* Preferencia de color y redes */
+#theme{padding:0;flex:0 0 40px;min-height:40px;background:#252c40;border:1px solid #48516b;border-radius:50%;color:#e2d8ff}
+#theme:hover,#theme[aria-pressed=true]{background:#403068;color:#fff}
+#theme:focus-visible,.social-icons a:focus-visible{outline:3px solid #79efff;outline-offset:3px}
+#theme .sun,#theme[aria-pressed=true] .moon{display:none}
+#theme[aria-pressed=true] .sun{display:block;color:#ffda87}
+.social-icons{list-style:none;display:flex;gap:10px;padding:0;margin:0}
+.social-icons a{background:#f6f7fc;border-radius:50%;padding:5px}
+.social-icons img{width:26px;height:26px}
+.social-icons a:hover{box-shadow:0 0 0 3px #ba9bff}
+.footer-info{padding:14px 0;border-top:1px solid #ffffff30}
+@media(max-width:800px){
+  header .bar{column-gap:7px}
+  footer .bar{justify-content:center;gap:16px 22px}
+  .footer-info{text-align:center}
+}
+@media(max-width:400px){
+  header .bar .logo{font-size:18px}
+  #theme{flex-basis:34px;min-height:34px}
+  #account svg{display:none}
+}
+
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#f3f4fc;--purple:#c5a6ff;--soft:#342952;--line:#37405a;
+  --surface:#1a2134;--muted:#bcc6df;
+  background:#0d1220;
+}
+[data-theme=dark] :is(header,footer){background:#101629}
+[data-theme=dark] :is(.announcement,#count,button,.btn),[data-theme=dark] .profile[open] summary:after{background:#7135e7}
+[data-theme=dark] :is(button,.btn):hover{background:#5924bc;color:white}
+[data-theme=dark] :is(nav,article,.panel,.benefits a,.benefits,.profile,.item){background:var(--surface)}
+[data-theme=dark] :is(p,small,.bio,.profile summary small){color:var(--muted)}
+[data-theme=dark] main a:not(.btn,.secondary,.benefits a){color:var(--purple)}
+[data-theme=dark] .hero p{color:#d6d9ed}
+[data-theme=dark] .picture small,[data-theme=dark] button.light{background:var(--soft);color:var(--purple)}
+[data-theme=dark] :is(input,textarea,select){background:#101629;border-color:#52607d}
+[data-theme=dark] input::placeholder,[data-theme=dark] textarea::placeholder{color:#aab5cf}
+[data-theme=dark] .item img.machine{background:white;border-radius:10px}
