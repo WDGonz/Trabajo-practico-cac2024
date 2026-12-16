@@ -5,21 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="api-base" content="">
 <title>PortátilPro | Notebooks</title>
-<link rel="stylesheet" href="css/tienda.css?v=equipo1">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/tienda.css?v=tema1">
 <script defer src="js/catalogo.js"></script>
-<script defer src="js/tienda.js?v=equipo1"></script>
+<script defer src="js/tienda.js?v=tema1"></script>
 </head>
 <body>
 <div class="announcement">Envío gratis en compras mayores a $500.000 <span> · &nbsp; Consultá las opciones de financiación</span></div>
 <header><div class="wrap bar">
 <a href="#inicio" class="logo"><i>P</i>Portátil<b>Pro</b></a>
 <form role="search" id="search"><button aria-label="Buscar" data-icon="search"></button><input type="search" maxlength="70" placeholder="Buscar notebooks, procesadores o modelos" aria-label="Buscar notebooks" name="q"></form>
+<button type="button" id="theme" aria-label="Modo oscuro" aria-pressed="false" title="Activar modo oscuro">
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button>
 <a href="#cuenta" id="account" data-icon="user">Ingresar</a>
 <a href="#carrito" data-icon="cart"><span>Carrito</span><b id="count">0</b></a>
 </div></header>
 <nav><div class="wrap"><a href="#catalogo" data-icon="grid">Todas las notebooks</a><a href="#catalogo?uso=Gaming">Gaming</a><a href="#catalogo?uso=Trabajo">Trabajo</a><a href="#catalogo?uso=Estudio">Estudio</a><a href="#ofertas">Promociones</a><a href="#nosotros">Sobre nosotros</a><a href="#contacto">Contacto</a></div></nav>
 <main class="wrap" tabindex="-1"><noscript><a href="pages/Productos.html">Explorar productos</a></noscript></main>
-<footer><div class="wrap bar"><a href="#inicio" class="logo">Portátil<b>Pro</b></a><a href="#catalogo">Productos</a><a href="#contacto">Contacto</a><a href="#nosotros">Sobre nosotros</a><small>Av. Amadeo Sabattini 1150, Córdoba · Precios en ARS</small></div></footer>
+<footer><div class="wrap bar"><a href="#inicio" class="logo">Portátil<b>Pro</b></a><a href="#catalogo">Productos</a><a href="#contacto">Contacto</a><a href="#nosotros">Sobre nosotros</a><ul class="social-icons" aria-label="Redes sociales">
+  <li><a href="https://www.facebook.com/"><img src="multimedia/icons8-facebook-48.png" alt="Facebook"></a></li>
+  <li><a href="https://www.twitter.com/"><img src="multimedia/icons8-twitterx-64.png" alt="X (Twitter)"></a></li>
+  <li><a href="https://www.instagram.com/"><img src="multimedia/icons8-instagram-48.png" alt="Instagram"></a></li>
+  <li><a href="https://www.linkedin.com/"><img src="multimedia/icons8-linkedin-64.png" alt="LinkedIn"></a></li>
+</ul></div><div class="wrap footer-info"><small>Av. Amadeo Sabattini 1150, Córdoba · Precios en ARS</small></div></footer>
 <template id="sobre-nosotros">
   <div class="about">
     <section class="hero about-intro">

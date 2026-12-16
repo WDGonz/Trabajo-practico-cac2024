@@ -85,3 +85,23 @@ test('actualizar precios conserva la biografía abierta',async()=>{
   assert.equal(vm.runInContext('products[0].price',isolated),price+1)
   assert.match(page.innerHTML,/<details open /)
 })
+
+test('el tema se conserva al recargar y se puede volver al modo claro',()=>{
+  const values=new Map()
+  const localStorage={getItem:key=>values.get(key),setItem:(key,value)=>values.set(key,value)}
+  function loadTheme(){
+    const root={dataset:{}}
+    const button={setAttribute(k,v){this[k]=v},addEventListener(k,fn){this[k]=fn}}
+    const document={documentElement:root,getElementById:()=>button,addEventListener:(k,fn)=>fn()}
+    vm.runInNewContext(fs.readFileSync('js/tema.js','utf8'),{document,localStorage})
+    return {root,button}
+  }
+  const first=loadTheme()
+  assert.equal(first.button['aria-pressed'],'false')
+  first.button.click()
+  assert.equal(first.root.dataset.theme,'dark')
+  const second=loadTheme()
+  assert.equal(second.button['aria-pressed'],'true')
+  second.button.click()
+  assert.equal(loadTheme().root.dataset.theme,'light')
+})
