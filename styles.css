@@ -12,40 +12,7 @@ body {
     font-style: normal;
 }
   
-header {
-    background-color: #333; /* Color de fondo de la barra de navegación */
-    padding: 10px 0; /* Espaciado interno */
-}
-
-.navbar {
-    display: flex;
-    background-color: #333;
-    color: white;
-    align-items: center;
-    padding: 10px;
-}
-.navbar-logo {
-    margin-right: auto;
-    margin-left: 1%;
-}
-.navbar ul {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-}
-.navbar ul li {
-    padding: 0 20px;
-}
-.navbar ul li a {
-    text-decoration: none;
-    color: white;
-    transition: color 0.3s ease;
-}
-.navbar ul li a:hover {
-    color:#706c6c;
-}
-
+/* El header y el navbar usan los estilos compartidos de css/header-footer.css */
 
 /* Estilos para el formulario de ingreso */
 .login-form {

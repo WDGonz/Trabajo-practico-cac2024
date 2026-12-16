@@ -31,6 +31,18 @@ header .navbar {
     gap: 12px;
     margin: 0 auto 0 0;
     color: #fff;
+    text-decoration: none;
+    border-radius: 14px;
+}
+
+.navbar-logo:hover,
+.navbar-logo:focus {
+    color: #fff;
+}
+
+.navbar-logo:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 4px;
 }
 
 .navbar-logo img {
@@ -42,7 +54,8 @@ header .navbar {
     box-shadow: 0 8px 18px rgba(124, 58, 237, 0.24);
 }
 
-.navbar-logo h1 {
+.navbar-logo h1,
+.navbar-logo-text {
     margin: 0;
     color: #fff;
     font-size: clamp(1.35rem, 2vw, 1.75rem);
@@ -50,7 +63,8 @@ header .navbar {
     letter-spacing: -0.02em;
 }
 
-.navbar-logo h1::after {
+.navbar-logo h1::after,
+.navbar-logo-text::after {
     content: "";
     display: inline-block;
     width: 7px;
