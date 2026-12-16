@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s), main=$('main')
 const money=n=>'$ '+n.toLocaleString('es-AR',{maximumFractionDigits:2})
+// Los avisos animados los define js/efectos.js; sin ese archivo se usa la alerta del navegador.
+const notify=(m,kind)=>window.toast?window.toast(m,kind):alert(m)
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const icons={
  search:'M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0',
@@ -131,16 +133,16 @@ main.onclick=async e=>{
  }
  const {add,change,d}=b.dataset
  if(add!==undefined){
- if(!cart[add]&&selected().length>=2)return alert('Cada pedido admite hasta dos modelos. Quitá uno del carrito para agregar otro.')
- if(cart[add]>=10)return alert('Máximo de 10 unidades por modelo.');cart[add]=(cart[add]||0)+1;badge();location.hash='carrito'}
+ if(!cart[add]&&selected().length>=2)return notify('Cada pedido admite hasta dos modelos. Quitá uno del carrito para agregar otro.','warn')
+ if(cart[add]>=10)return notify('Máximo de 10 unidades por modelo.','warn');cart[add]=(cart[add]||0)+1;badge();notify(products[add].name+' se agregó al carrito');location.hash='carrito'}
  if(change!==undefined){cart[change]+=Number(d);if(cart[change]<=0)delete cart[change];badge();const pos=scrollY;render();scrollTo(0,pos)}
  if(b.id==='clear'){compare=[];location.hash='catalogo'}
- if(b.id==='logout'){logout();render()}
+ if(b.id==='logout'){logout();render();notify('Cerraste sesión')}
 }
 main.onchange=e=>{
  const id=Number(e.target.dataset.compare)
  if(Number.isInteger(id)){
- if(e.target.checked&&compare.length===3){e.target.checked=false;return alert('Podés comparar hasta tres equipos.')}
+ if(e.target.checked&&compare.length===3){e.target.checked=false;return notify('Podés comparar hasta tres equipos.','warn')}
  compare=e.target.checked?[...compare,id]:compare.filter(i=>i!==id);$('#compare').textContent='Comparar ('+compare.length+'/3)'
  }
 }
@@ -172,6 +174,7 @@ document.onsubmit=async e=>{
   user=result.username
   localStorage.setItem('portatilpro_user',user)
   localStorage.setItem('portatilpro_token',result.token)
+  notify('Hola, '+user)
   location.hash=params.get('volver')==='compra'?'compra':'cuenta'
   render()
   return
