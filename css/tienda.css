@@ -184,3 +184,36 @@ body:has(.about) nav a[href="#nosotros"]{color:var(--purple)}
 [data-theme=dark] :is(input,textarea,select){background:#101629;border-color:#52607d}
 [data-theme=dark] input::placeholder,[data-theme=dark] textarea::placeholder{color:#aab5cf}
 [data-theme=dark] .item img.machine{background:white;border-radius:10px}
+
+/* Portada. La bisagra del SVG está en y=322 del viewBox 650 × 400. */
+.showcase{position:relative}
+.featured-device{display:block;position:relative;isolation:isolate}
+.featured-device:focus-visible,#motion:focus-visible{outline:3px solid #79efff;outline-offset:3px}
+#motion,.showcase .play{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #motion{display:grid;place-items:center;position:absolute;bottom:12px;right:12px;width:38px;min-height:38px;padding:0;border-radius:50%;border:1px solid #ffffff55;background:#10162999}
+  #motion:hover{background:#332565}
+  .showcase.paused .play{display:block}
+  .showcase.paused .pause{display:none}
+  .featured-device::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#48dfff50,transparent 67%);animation:aura 4s ease-in-out infinite alternate}
+  .featured-device .machine{animation:arrive .95s cubic-bezier(.2,.75,.2,1) both,hover-device 5s .95s ease-in-out infinite}
+  .lid{transform-origin:309px 322px;animation:open-lid 1.1s cubic-bezier(.25,.8,.32,1) both}
+  .power-on{animation:light-screen .65s .45s both}
+  .wallpaper{transform-origin:center;animation:flow 5s ease-in-out infinite alternate}
+  .reflection{animation:glint 7s 1s infinite}
+  .paused .featured-device::before,.paused .featured-device .machine,.paused .machine *{animation-play-state:paused}
+}
+@keyframes arrive{
+  from{opacity:0;transform:translate(5%,5%) rotate(-2deg) scale(.91)}
+  to{opacity:1;transform:rotate(-8deg)}
+}
+@keyframes open-lid{
+  from{transform:skewX(10deg) scaleY(.12)}
+  78%{transform:skewX(-.5deg) scaleY(1.012)}
+  to{transform:none}
+}
+@keyframes light-screen{from{opacity:1}to{opacity:0}}
+@keyframes hover-device{0%,100%{transform:rotate(-8deg)}50%{transform:translateY(-2.6%) rotate(-6.5deg)}}
+@keyframes aura{from{opacity:.35}to{opacity:1}}
+@keyframes flow{from{transform:scale(1.06) translateY(-3%)}to{transform:scale(1.14) translateY(4%)}}
+@keyframes glint{0%{opacity:0;transform:translateX(0)}5%,16%{opacity:1}23%,100%{opacity:0;transform:translateX(1110px)}}

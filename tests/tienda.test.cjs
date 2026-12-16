@@ -105,3 +105,19 @@ test('el tema se conserva al recargar y se puede volver al modo claro',()=>{
   second.button.click()
   assert.equal(loadTheme().root.dataset.theme,'light')
 })
+
+test('la animación de portada se puede pausar y conserva el enlace al producto',async()=>{
+  const home=view('inicio')
+  assert.match(home,/class="featured-device" href="#producto\?id=0"/)
+  assert.match(home,/class="lid"/)
+  assert.match(home,/id="motion" aria-label="Pausar animación"/)
+  let paused=false
+  const hero={classList:{toggle(name){assert.equal(name,'paused');return paused=!paused}}}
+  const button={id:'motion',closest:()=>hero,setAttribute(k,v){this[k]=v}}
+  const event={target:{closest:()=>button}}
+  await main.onclick(event)
+  assert.equal(button['aria-label'],'Reanudar animación')
+  await main.onclick(event)
+  assert.equal(button['aria-label'],'Pausar animación')
+  assert.doesNotMatch(view('nosotros'),/id="motion"/)
+})

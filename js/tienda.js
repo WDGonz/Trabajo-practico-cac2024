@@ -22,15 +22,21 @@ function art(p,hero=false){
  <linearGradient id="${u}metal"><stop stop-color="#505978"/><stop offset=".1" stop-color="#b7c1d7"/><stop offset=".45" stop-color="#687287"/><stop offset=".94" stop-color="#bcc7de"/><stop offset="1" stop-color="#485066"/></linearGradient>
  <linearGradient id="${u}waves" x2="1" y2=".25"><stop stop-color="${p.a}"/><stop offset=".48" stop-color="#f2eaff"/><stop offset="1" stop-color="${p.b}"/></linearGradient>
  <radialGradient id="${u}wall" cx="35%" cy="75%" r="78%"><stop stop-color="${p.a}"/><stop offset=".49" stop-color="#231361"/><stop offset="1" stop-color="#070c21"/></radialGradient>
+ <linearGradient id="${u}shine"><stop stop-color="white" stop-opacity="0"/><stop offset=".6" stop-color="#d6fcff" stop-opacity=".24"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
  <pattern id="${u}keys" width="29" height="20" patternUnits="userSpaceOnUse"><rect width="26" height="17" rx="3" fill="#151a2a" stroke="#959db2"/></pattern>
  </defs>
- <g transform="translate(68 13) skewX(-4)">
+ <g class="lid"><g transform="translate(68 13) skewX(-4)">
  <rect width="526" height="310" rx="14" fill="#0b0c15" stroke="${fill('metal')}" stroke-width="3"/>
  <circle cx="263" cy="6" r="2" fill="#52668e"/>
  <svg x="10" y="11" width="506" height="285" viewBox="0 0 650 366" overflow="hidden">
  <rect width="650" height="366" fill="${fill('wall')}"/>
+ <g class="wallpaper">
  <g fill="none" stroke="${fill('waves')}" stroke-width="2" opacity=".85" transform="translate(0 ${p.id*6})">${lines}</g>
- <g fill="none" stroke="${fill('waves')}" opacity=".42" transform="translate(650 400) rotate(180)">${lines}</g></svg></g>
+ <g fill="none" stroke="${fill('waves')}" opacity=".42" transform="translate(650 400) rotate(180)">${lines}</g>
+ </g>
+ <rect class="power-on" width="650" height="366" fill="#070c19" opacity="0"/>
+ <g class="reflection" opacity="0"><rect x="-280" width="260" height="366" transform="skewX(-22)" fill="${fill('shine')}"/></g>
+ </svg></g></g>
  <path fill="${fill('metal')}" d="M46 321H572L641 373Q640 385 622 385H26Q9 385 8 373Z"/>
  <path fill="#252c41" d="M8 373H641L635 379H13Z"/>
  <g transform="matrix(1 0 .3 .32 60 325)"><rect width="493" height="98" fill="${fill('keys')}"/><rect x="174" y="100" width="156" height="42" rx="5" fill="#848ea3" stroke="#464c65"/></g></svg>`
@@ -47,7 +53,9 @@ const total=()=>selected().reduce((n,p)=>n+p.price*cart[p.id],0)
 function badge(){localStorage.setItem('pp-store-cart',JSON.stringify(cart));$('#count').textContent=selected().reduce((n,p)=>n+cart[p.id],0)}
 function card(p){return `<article><a href="#producto?id=${p.id}"><div class="picture"><small>${p.uso}</small>${art(p)}</div><h3>${p.name}</h3></a><p>${p.cpu} · ${p.ram} GB · ${p.ssd} GB SSD</p><strong>${money(p.price)}</strong><div class="row"><a class="btn" href="#producto?id=${p.id}">Ver detalles →</a><button class="light" data-add="${p.id}" aria-label="Agregar ${p.name} al carrito">${icon('cart')}</button></div>${route==='catalogo'?`<label><input type="checkbox" data-compare="${p.id}" ${compare.includes(p.id)?'checked':''}> Comparar</label>`:''}</article>`}
 const benefits=()=>`<section class="benefits">${[['truck','Envío gratis','En compras mayores a $500.000'],['card','Medios de pago','Tarjeta, transferencia o contra entrega'],['percent','Promociones','Consultá antes de comprar']].map(([i,t,d])=>`<a href="#ofertas">${icon(i)}<div><b>${t}</b><small>${d}</small></div></a>`).join('')}</section>`
-function home(){return `<section class="hero"><div><em>PORTÁTILPRO &nbsp; / &nbsp; NOTEBOOKS</em><h1>Potencia que<br><span>te acompaña.</span></h1><p>Encontrá tu próxima notebook para estudiar, trabajar, crear o jugar.</p><div class="row"><a class="btn" href="#catalogo">Explorar catálogo →</a><a class="secondary" href="#ofertas">Ver promociones</a></div></div><a href="#producto?id=0">${art(products[0],true)}</a></section>${benefits()}<div class="row"><h2>Notebooks destacadas</h2><a href="#catalogo">Ver todas →</a></div><div class="grid">${products.slice(0,3).map(card).join('')}</div>`}
+function home(){return `<section class="hero showcase"><div><em>PORTÁTILPRO &nbsp; / &nbsp; NOTEBOOKS</em><h1>Potencia que<br><span>te acompaña.</span></h1><p>Encontrá tu próxima notebook para estudiar, trabajar, crear o jugar.</p><div class="row"><a class="btn" href="#catalogo">Explorar catálogo →</a><a class="secondary" href="#ofertas">Ver promociones</a></div></div><a class="featured-device" href="#producto?id=0">${art(products[0],true)}</a>
+<button type="button" id="motion" aria-label="Pausar animación" title="Pausar animación">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/><path class="play" d="M6 4L19 12 6 20Z" fill="currentColor"/></svg></button></section>${benefits()}<div class="row"><h2>Notebooks destacadas</h2><a href="#catalogo">Ver todas →</a></div><div class="grid">${products.slice(0,3).map(card).join('')}</div>`}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function catalog(){
  const q=params.get('q')||''
@@ -115,6 +123,12 @@ async function api(path,data){
 window.onhashchange=render
 main.onclick=async e=>{
  const b=e.target.closest('button');if(!b)return
+ if(b.id==='motion'){
+   const paused=b.closest('.showcase').classList.toggle('paused')
+   b.title=paused?'Reanudar animación':'Pausar animación'
+   b.setAttribute('aria-label',b.title)
+   return
+ }
  const {add,change,d}=b.dataset
  if(add!==undefined){
  if(!cart[add]&&selected().length>=2)return alert('Cada pedido admite hasta dos modelos. Quitá uno del carrito para agregar otro.')
