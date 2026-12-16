@@ -89,11 +89,11 @@ test('actualizar precios conserva la biografía abierta',async()=>{
 test('el tema se conserva al recargar y se puede volver al modo claro',()=>{
   const values=new Map()
   const localStorage={getItem:key=>values.get(key),setItem:(key,value)=>values.set(key,value)}
-  function loadTheme(){
-    const root={dataset:{}}
-    const button={setAttribute(k,v){this[k]=v},addEventListener(k,fn){this[k]=fn}}
-    const document={documentElement:root,getElementById:()=>button,addEventListener:(k,fn)=>fn()}
-    vm.runInNewContext(fs.readFileSync('js/tema.js','utf8'),{document,localStorage})
+  function loadTheme(animate=false,transition){
+    const root={dataset:{},style:{setProperty(k,v){this[k]=v}}}
+    const button={getBoundingClientRect:()=>({left:780,top:40,width:40,height:40}),setAttribute(k,v){this[k]=v},addEventListener(k,fn){this[k]=fn}}
+    const document={startViewTransition:transition,documentElement:root,getElementById:()=>button,addEventListener:(k,fn)=>fn()}
+    vm.runInNewContext(fs.readFileSync('js/tema.js','utf8'),{document,localStorage,window:{matchMedia:()=>({matches:animate})},innerWidth:1000,innerHeight:660})
     return {root,button}
   }
   const first=loadTheme()
@@ -104,6 +104,20 @@ test('el tema se conserva al recargar y se puede volver al modo claro',()=>{
   assert.equal(second.button['aria-pressed'],'true')
   second.button.click()
   assert.equal(loadTheme().root.dataset.theme,'light')
+  const reduced=loadTheme(false,()=>assert.fail('Movimiento reducido'))
+  reduced.button.click()
+  assert.equal(reduced.root.dataset.fade,'false')
+  const fallback=loadTheme(true)
+  fallback.button.click()
+  assert.equal(fallback.root.dataset.fade,'true')
+  const wave=loadTheme(true,apply=>{
+    apply()
+    return {finished:Promise.resolve()}
+  })
+  wave.button.click()
+  assert.equal(wave.root.style['--theme-origin'],'800px 60px')
+  assert.equal(wave.root.style['--theme-radius'],'1000px')
+  assert.equal(wave.root.dataset.theme,'dark')
 })
 
 test('la animación de portada se puede pausar y conserva el enlace al producto',async()=>{
