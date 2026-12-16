@@ -81,7 +81,7 @@ function render(){
  const views={catalogo:catalog,producto:()=>back+detail(products[+params.get('id')]||products[0]),carrito:basket,compra:checkout,
  comparar:()=>back+'<h1>Comparar equipos</h1>'+(compare.length<2?'<p>Marcá “Comparar” en dos o tres equipos del catálogo.</p>':'<div class="compare">'+compare.map(id=>detail(products[id])).join('')+'</div><button id="clear">Limpiar comparación</button>'),
  ofertas:()=>'<h1>Promociones</h1>'+benefits()+'<section class="panel"><h2>Elegí cómo pagar</h2><p>Consultá por el descuento del 10% en un pago y las 12 cuotas sin interés con tarjetas bancarias. Los pedidos se registran a precio de lista. <a href="#contacto">Consultar condiciones</a></p>'+back+'</section>',
- nosotros:()=>'<section class="hero"><div><em>SOBRE NOSOTROS</em><h1>PortátilPro</h1><p>Somos una tienda de notebooks de Córdoba. Te ayudamos a comparar equipos según los programas que usás, tu presupuesto y el tamaño de pantalla que preferís.</p><a class="btn" href="#contacto">Pedir asesoramiento →</a></div>'+art(products[1])+'</section><p><a href="pages/sobrenos.html">Conocé al equipo y nuestra ubicación</a> · Proyecto integrador de Buenos Aires Aprende 2024 · Walter Daniel Gonzalez, Emilio Martinez, Pablo Puig y Jorge Ariel Saravia.</p>',
+ nosotros:()=>$('#sobre-nosotros').innerHTML,
  contacto:()=>form('consultas','Contacto',full+email+field('asunto','Asunto')+'<label>Tu mensaje<textarea required maxlength="1200" name="mensaje"></textarea></label>','Preparar correo'),
  cuenta:()=>user?'<div class="panel narrow"><h2>Mi cuenta</h2>'+escapeText(user)+'<a href="#carrito">Ver carrito</a><button id="logout">Cerrar sesión</button></div>':form('login','Ingresar',field('username','Usuario')+field('password','Contraseña','password')+'<a href="#registro?volver='+(params.get("volver")==="compra"?"compra":"cuenta")+'">Crear cuenta</a>','Ingresar'),
  registro:()=>form('register','Crear cuenta',field('username','Usuario')+field('password','Contraseña','password')+'<a href="#cuenta?volver='+(params.get("volver")==="compra"?"compra":"cuenta")+'">Ya tengo cuenta</a>','Registrarme')}
@@ -179,6 +179,6 @@ if(!offline)fetch(base+'/api/productos')
   if(!products.every(p=>Number.isFinite(prices[p.key])&&prices[p.key]>0))return
   if(products.some(p=>prices[p.key]!==p.price)){
    products.forEach(p=>p.price=prices[p.key])
-   if(!['contacto','registro','cuenta'].includes(route))render()
+   if(!['contacto','registro','cuenta','nosotros'].includes(route))render()
   }
  }).catch(()=>{/* El catálogo estático sigue disponible sin conexión. */})

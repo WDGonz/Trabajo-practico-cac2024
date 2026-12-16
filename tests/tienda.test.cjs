@@ -4,8 +4,9 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
 const main = {focus(){}, querySelector(){}}
+const about = fs.readFileSync('index.html','utf8').match(/<template id="sobre-nosotros">([\s\S]+?)<\/template>/)[1]
 const context = vm.createContext({
-  document:{querySelector:s=>s==='main'?main:{lastChild:{},content:''},querySelectorAll:()=>[]},
+  document:{querySelector:s=>s==='main'?main:s==='#sobre-nosotros'?{innerHTML:about}:{lastChild:{},content:''},querySelectorAll:()=>[]},
   location:{hash:'',hostname:'wdgonz.github.io',protocol:'https:'},
   localStorage:{getItem(){},setItem(){}},window:{},scrollTo(){},URLSearchParams
 })
@@ -41,7 +42,6 @@ test('el pedido autenticado usa el contrato de /enviar',async()=>{
   const form={dataset:{api:'pedidos'},querySelector:sel=>sel==='button'?button:{}}
   const payload={nombre:'Ada',apellido:'Prueba',email:'a@example.com',celular:'123',direccion:'Calle 1',ciudad:'Córdoba',cp:'5000',metodoPago:'Transferencia bancaria'}
   context.FormData=class {constructor(){return Object.entries(payload)}}
-  context.document.querySelector=s=>s==='#review'?review:{lastChild:{},content:''}
   context.location.hostname='localhost'
   let request
   context.fetch=async(url,opts)=>{
@@ -50,7 +50,7 @@ test('el pedido autenticado usa el contrato de /enviar',async()=>{
     return {ok:true,headers:{get:()=> 'application/json'},json:async()=>({orderId:9,total:3650000})}
   }
   context.localStorage.getItem=k=>k==='portatilpro_token'?'test':null
-  const isolated=vm.createContext({...context,window:{},document:{...context.document,querySelector:s=>s==='main'?main:context.document.querySelector(s)}})
+  const isolated=vm.createContext({...context,window:{},document:{...context.document,querySelector:s=>s==='#review'?review:context.document.querySelector(s)}})
   for(const name of ['catalogo','tienda'])vm.runInContext(fs.readFileSync('js/'+name+'.js','utf8'),isolated)
   vm.runInContext('cart={0:2,2:1}',isolated)
   await isolated.document.onsubmit({preventDefault(){},target:form})
@@ -63,4 +63,25 @@ test('el pedido autenticado usa el contrato de /enviar',async()=>{
   assert.equal(sent.otraCantidad,1)
   assert.equal(sent.direccion,'Calle 1, Córdoba, 5000')
   assert.match(main.innerHTML,/Pedido #9 registrado/)
+})
+
+test('Sobre nosotros muestra los cuatro perfiles, el mapa y el acceso desde la URL anterior',()=>{
+  const html=view('nosotros')
+  assert.equal(html.match(/<details /g).length,4)
+  for(const name of ['Walter Daniel Gonzalez','Emilio Martinez','Pablo Puig','Jorge Ariel Saravia']) assert.ok(html.includes(name))
+  assert.ok(html.includes('google.com/maps/embed'))
+  assert.ok(fs.readFileSync('pages/sobrenos.html','utf8').includes('#nosotros'))
+})
+
+test('actualizar precios conserva la biografía abierta',async()=>{
+  const page={focus(){},querySelector(){}}
+  const isolated=vm.createContext({...context,window:{},location:{hash:'#nosotros',hostname:'localhost',protocol:'https:'},
+    document:{...context.document,querySelector:s=>s==='main'?page:context.document.querySelector(s)},
+    fetch:async()=>({json:async()=>vm.runInContext('Object.fromEntries(products.map(p=>[p.key,p.price+1]))',isolated)})})
+  for(const name of ['catalogo','tienda'])vm.runInContext(fs.readFileSync('js/'+name+'.js','utf8'),isolated)
+  const price=vm.runInContext('products[0].price',isolated)
+  page.innerHTML=page.innerHTML.replace('<details ','<details open ')
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(vm.runInContext('products[0].price',isolated),price+1)
+  assert.match(page.innerHTML,/<details open /)
 })
